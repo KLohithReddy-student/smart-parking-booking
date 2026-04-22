@@ -1,0 +1,57 @@
+// Version: 1.0.0
+type AreaId__923332494 = Text;
+type BookingId__872930767 = Text;
+type Booking__519012722 =
+  {
+    areaId : AreaId__923332494;
+    createdAt : Timestamp__672038077;
+    date : DateString__724583576;
+    endTime : Timestamp__672038077;
+    id : BookingId__872930767;
+    isActive : Bool;
+    slotId : SlotId__728916538;
+    startTime : Timestamp__672038077;
+    userName : Text;
+    vehicleNumber : VehicleNumber__9169381
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DateString__724583576 = Text;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type ParkingArea__200582375 =
+  {createdAt : Timestamp__672038077; id : AreaId__923332494; name : Text};
+type ParkingSlot__747510267 =
+  {
+    areaId : AreaId__923332494;
+    createdAt : Timestamp__672038077;
+    id : SlotId__728916538;
+    slotLabel : Text
+  };
+type SlotId__728916538 = Text;
+type Timestamp__672038077 = Int;
+type VehicleNumber__9169381 = Text;
+actor {
+  stable adminPassword : Text;
+  stable var areas :
+    {
+      var root : Node__46230540<AreaId__923332494, ParkingArea__200582375>;
+      var size : Nat__490723111
+    };
+  stable var bookings :
+    {
+      var root : Node__46230540<BookingId__872930767, Booking__519012722>;
+      var size : Nat__490723111
+    };
+  stable var seeded : Bool;
+  stable var slots :
+    {
+      var root : Node__46230540<SlotId__728916538, ParkingSlot__747510267>;
+      var size : Nat__490723111
+    }
+};

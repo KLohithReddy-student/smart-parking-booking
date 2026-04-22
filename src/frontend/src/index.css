@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Deep dark theme tokens - OKLCH values */
+    /* Page bg deep charcoal/navy #0B0F16 */
+    --background: 0.13 0.02 240;
+    /* Near-white text #E8EEF8 */
+    --foreground: 0.94 0.015 240;
+    /* Panel dark slate #141C28 */
+    --card: 0.16 0.025 240;
+    --card-foreground: 0.94 0.015 240;
+    /* Popover */
+    --popover: 0.18 0.03 240;
+    --popover-foreground: 0.94 0.015 240;
+    /* Primary = accent blue #3B82F6 */
+    --primary: 0.63 0.2 256;
+    --primary-foreground: 1 0 0;
+    /* Secondary */
+    --secondary: 0.2 0.03 240;
+    --secondary-foreground: 0.94 0.015 240;
+    /* Muted - secondary text #9AA8BD */
+    --muted: 0.22 0.03 240;
+    --muted-foreground: 0.68 0.03 240;
+    /* Accent same as primary */
+    --accent: 0.22 0.035 240;
+    --accent-foreground: 0.94 0.015 240;
+    /* Destructive red */
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 1 0 0;
+    /* Border #243247 */
+    --border: 0.28 0.04 240;
+    /* Input */
+    --input: 0.22 0.04 240;
+    --ring: 0.63 0.2 256;
+    /* Charts */
+    --chart-1: 0.63 0.2 256;
+    --chart-2: 0.66 0.22 155;
+    --chart-3: 0.62 0.22 25;
+    --chart-4: 0.75 0.18 85;
+    --chart-5: 0.58 0.2 295;
+    /* Sidebar */
+    --sidebar: 0.14 0.025 240;
+    --sidebar-foreground: 0.94 0.015 240;
+    --sidebar-primary: 0.63 0.2 256;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.22 0.035 240;
+    --sidebar-accent-foreground: 0.94 0.015 240;
+    --sidebar-border: 0.28 0.04 240;
+    --sidebar-ring: 0.63 0.2 256;
+    /* Custom parking tokens */
+    --slot-available: 0.66 0.22 155;
+    --slot-available-dark: 0.55 0.2 155;
+    --slot-booked: 0.62 0.22 25;
+    --slot-booked-dark: 0.52 0.2 25;
+    --nav-bg: 0.11 0.022 240;
+    --panel-bg: 0.16 0.025 240;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", "GeneralSans", system-ui, sans-serif;
+    min-height: 100dvh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  .slot-available {
+    background: linear-gradient(
+      135deg,
+      oklch(0.62 0.22 155) 0%,
+      oklch(0.52 0.2 155) 100%
+    );
+    border: 1px solid oklch(0.7 0.25 155 / 0.4);
+    box-shadow: 0 2px 8px oklch(0.62 0.22 155 / 0.3);
+  }
+
+  .slot-available:hover {
+    background: linear-gradient(
+      135deg,
+      oklch(0.68 0.24 155) 0%,
+      oklch(0.58 0.22 155) 100%
+    );
+    box-shadow: 0 4px 16px oklch(0.62 0.22 155 / 0.5);
+    transform: translateY(-1px);
+  }
+
+  /* --- Booked slot: vivid, unmistakable red — fully non-interactive --- */
+  .slot-booked {
+    background: linear-gradient(
+      135deg,
+      oklch(0.52 0.26 25) 0%,
+      oklch(0.4 0.24 25) 100%
+    );
+    border: 2px solid oklch(0.6 0.28 25 / 0.8);
+    box-shadow: 0 2px 12px oklch(0.52 0.26 25 / 0.55), inset 0 1px 0
+      oklch(0.7 0.2 25 / 0.2);
+    /* Hard block on all interaction */
+    pointer-events: none;
+    cursor: not-allowed;
+    user-select: none;
+  }
+
+  /* Diagonal stripe texture overlay for booked slots */
+  .slot-booked-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 4px,
+      oklch(0 0 0 / 0.12) 4px,
+      oklch(0 0 0 / 0.12) 6px
+    );
+  }
+
+  .slot-selected {
+    background: linear-gradient(
+      135deg,
+      oklch(0.63 0.2 256) 0%,
+      oklch(0.48 0.2 256) 100%
+    ) !important;
+    border: 2px solid oklch(0.75 0.22 256) !important;
+    box-shadow: 0 4px 16px oklch(0.63 0.2 256 / 0.5) !important;
+    transform: translateY(-2px);
+  }
+
+  .glass-panel {
+    background: oklch(var(--panel-bg));
+    border: 1px solid oklch(var(--border));
+    border-radius: var(--radius);
+  }
+
+  .nav-bar {
+    background: oklch(var(--nav-bg));
+    border-bottom: 1px solid oklch(var(--border));
+  }
+
+  .stat-card {
+    background: oklch(var(--card));
+    border: 1px solid oklch(var(--border));
+    border-radius: var(--radius);
+  }
+}

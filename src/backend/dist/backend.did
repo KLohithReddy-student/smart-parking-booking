@@ -1,0 +1,54 @@
+type VehicleNumber = text;
+type UserName = text;
+type Timestamp = int;
+type SlotId = text;
+type ParkingSlot = 
+ record {
+   areaId: AreaId;
+   createdAt: Timestamp;
+   id: SlotId;
+   slotLabel: text;
+ };
+type ParkingArea = 
+ record {
+   createdAt: Timestamp;
+   id: AreaId;
+   name: text;
+ };
+type DateString = text;
+type BookingId = text;
+type Booking = 
+ record {
+   areaId: AreaId;
+   createdAt: Timestamp;
+   date: DateString;
+   endTime: Timestamp;
+   id: BookingId;
+   isActive: bool;
+   slotId: SlotId;
+   startTime: Timestamp;
+   userName: text;
+   vehicleNumber: VehicleNumber;
+ };
+type AreaId = text;
+service : {
+  addArea: (name: text, password: text) -> (ParkingArea);
+  addSlot: (areaId: AreaId, slotLabel: text, password: text) -> (ParkingSlot);
+  adminCancelBooking: (bookingId: BookingId, password: text) -> (text);
+  bookSlot: (slotId: SlotId, areaId: AreaId, userName: UserName,
+   vehicleNumber: VehicleNumber, date: DateString, startTime: Timestamp,
+   endTime: Timestamp) -> (Booking);
+  cancelBooking: (bookingId: BookingId) -> (text);
+  getAllAreas: () -> (vec ParkingArea) query;
+  getAllBookings: (password: text) -> (vec Booking) query;
+  getBookingsByVehicle: (vehicleNumber: VehicleNumber) -> (vec Booking) query;
+  getSlotStatuses: (areaId: AreaId, date: DateString, currentTimeNs:
+   Timestamp) -> (vec record {
+                        isBooked: bool;
+                        slot: ParkingSlot;
+                      }) query;
+  getSlotsByArea: (areaId: AreaId) -> (vec ParkingSlot) query;
+  removeArea: (areaId: AreaId, password: text) -> (text);
+  removeSlot: (slotId: SlotId, password: text) -> (text);
+  seedData: () -> (bool);
+}
